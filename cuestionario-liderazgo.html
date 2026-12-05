@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cuestionario de Liderazgo Empresarial</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#ffffff; --ink:#0f172a; --muted:#64748b;
+    --line:#e2e8f0; --brand:#2563eb; --brand2:#1d4ed8;
+    --ok:#16a34a; --warn:#d97706; --bad:#dc2626; --soft:#f8fafc;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(135deg,#0f172a 0%, #1e293b 100%);
+    color:var(--ink); padding:24px;
+  }
+  .wrap{max-width:980px; margin:0 auto}
+  header{
+    background:var(--card); border-radius:18px; padding:28px 28px 22px;
+    box-shadow:0 18px 50px rgba(2,6,23,.35); margin-bottom:18px;
+  }
+  h1{margin:0 0 8px; font-size:26px; letter-spacing:-.02em}
+  .sub{color:var(--muted); font-size:14.5px; line-height:1.55; margin:0}
+  .badges{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+  .badge{
+    font-size:12.5px; background:var(--soft); border:1px solid var(--line);
+    color:#334155; padding:5px 10px; border-radius:999px;
+  }
+  .qcard{
+    background:var(--card); border-radius:16px; padding:20px 22px;
+    box-shadow:0 10px 30px rgba(2,6,23,.18); margin-bottom:14px;
+    border:1px solid rgba(226,232,240,.9);
+  }
+  .qhead{display:flex; gap:12px; align-items:flex-start; margin-bottom:12px}
+  .qnum{
+    flex:0 0 auto; width:30px; height:30px; border-radius:9px;
+    background:var(--brand); color:#fff; font-weight:700; font-size:14px;
+    display:grid; place-items:center;
+  }
+  .qtext{font-weight:600; font-size:15.5px; line-height:1.45}
+  .qtag{
+    display:inline-block; font-size:11.5px; color:var(--brand2);
+    background:#eff6ff; border:1px solid #dbeafe; padding:2px 8px;
+    border-radius:999px; margin-top:6px;
+  }
+  .opts{display:grid; gap:8px; margin-top:10px}
+  .opt{
+    display:flex; gap:10px; align-items:flex-start;
+    border:1px solid var(--line); border-radius:11px; padding:11px 13px;
+    cursor:pointer; transition:.15s; background:#fff;
+  }
+  .opt:hover{border-color:#bfdbfe; background:#f8fbff}
+  .opt input{margin-top:3px; accent-color:var(--brand); flex:0 0 auto}
+  .opt span{font-size:14.2px; line-height:1.45; color:#1e293b}
+  .opt.selected{border-color:var(--brand); background:#eff6ff; box-shadow:0 0 0 2px #dbeafe inset}
+
+  .actions{
+    background:var(--card); border-radius:16px; padding:18px 22px;
+    display:flex; gap:12px; flex-wrap:wrap; align-items:center;
+    box-shadow:0 10px 30px rgba(2,6,23,.18); margin:6px 0 18px;
+  }
+  button{
+    font:inherit; font-weight:700; border:0; cursor:pointer; border-radius:11px;
+    padding:12px 20px; transition:.15s;
+  }
+  .primary{background:var(--brand); color:#fff}
+  .primary:hover{background:var(--brand2)}
+  .ghost{background:#fff; color:#334155; border:1px solid var(--line)}
+  .ghost:hover{background:var(--soft)}
+  .hint{color:var(--muted); font-size:13px}
+
+  /* Resultados */
+  #results{display:none}
+  .global{
+    background:var(--card); border-radius:16px; padding:24px; text-align:center;
+    box-shadow:0 10px 30px rgba(2,6,23,.18); margin-bottom:14px;
+  }
+  .global .big{font-size:52px; font-weight:800; letter-spacing:-.03em; margin:0}
+  .global .lbl{color:var(--muted); font-size:14px; margin-top:4px}
+  .meter{
+    height:14px; background:#e2e8f0; border-radius:999px; overflow:hidden;
+    margin:16px auto 0; max-width:560px;
+  }
+  .meter > i{display:block; height:100%; width:0; background:linear-gradient(90deg,#22c55e,#16a34a); transition:width .8s ease}
+  .verdict{
+    display:inline-block; margin-top:14px; padding:7px 14px; border-radius:999px;
+    font-size:13.5px; font-weight:700;
+  }
+  .v-high{background:#dcfce7; color:#166534}
+  .v-mid{background:#fef3c7; color:#92400e}
+  .v-low{background:#fee2e2; color:#991b1b}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px}
+  .rcard{
+    background:var(--card); border-radius:14px; padding:16px 18px;
+    box-shadow:0 8px 24px rgba(2,6,23,.15); border:1px solid rgba(226,232,240,.9);
+  }
+  .rcard h3{margin:0 0 4px; font-size:14.5px}
+  .rcard .score{font-size:13px; color:var(--muted); margin-bottom:10px}
+  .bar{height:9px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin-bottom:8px}
+  .bar > i{display:block; height:100%; width:0; transition:width .8s ease}
+  .c1{background:#dc2626}.c2{background:#ea580c}.c3{background:#d97706}.c4{background:#65a30d}.c5{background:#16a34a}
+  .pill{font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px}
+  .p1{background:#fee2e2;color:#991b1b}.p2{background:#ffedd5;color:#9a3412}
+  .p3{background:#fef3c7;color:#92400e}.p4{background:#ecfccb;color:#3f6212}
+  .p5{background:#dcfce7;color:#166534}
+  .note{color:var(--muted); font-size:13px; margin-top:6px; line-height:1.5}
+  footer{color:#94a3b8; text-align:center; font-size:12.5px; margin:22px 0 0}
+  @media(max-width:520px){ body{padding:14px} header,.qcard,.actions,.global{padding:18px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Cuestionario de Liderazgo Empresarial</h1>
+    <p class="sub">
+      Evalúa 15 cualidades clave para liderar una empresa. Cada pregunta tiene
+      <strong>4 alternativas y solo 1 es correcta</strong>. Algunas preguntas puntúan en
+      <strong>dos cualidades</strong>. Resultado: nivel de <strong>1 a 5</strong> y
+      <strong>% de cumplimiento</strong> por cualidad y global.
+    </p>
+    <div class="badges">
+      <span class="badge">15 cualidades</span>
+      <span class="badge">1–2 preguntas por cualidad</span>
+      <span class="badge">Preguntas de doble puntuación</span>
+      <span class="badge">Escala 1–5 + %</span>
+    </div>
+  </header>
+
+  <form id="quiz"></form>
+
+  <div class="actions">
+    <button type="button" class="primary" id="btnCalc">Calcular resultados</button>
+    <button type="button" class="ghost" id="btnReset">Reiniciar</button>
+    <span class="hint" id="progress">0 de 0 respondidas</span>
+  </div>
+
+  <section id="results">
+    <div class="global">
+      <p class="big" id="globalScore">–</p>
+      <div class="lbl">Nivel global (1–5) · <span id="globalPct">0%</span> de cumplimiento</div>
+      <div class="meter"><i id="globalBar"></i></div>
+      <div id="globalVerdict" class="verdict v-mid">Sin evaluar</div>
+    </div>
+    <div class="grid" id="breakdown"></div>
+    <p class="note">
+      Interpretación: <strong>1 = muy bajo</strong>, <strong>2 = bajo</strong>,
+      <strong>3 = medio</strong>, <strong>4 = alto</strong>, <strong>5 = muy alto</strong>.
+      El % de cumplimiento se calcula sobre el máximo posible de cada cualidad.
+    </p>
+  </section>
+
+  <footer>Cuestionario orientativo de autoevaluación · No sustituye una evaluación profesional.</footer>
+</div>
+
+<script>
+/* ============================================================
+   1) DEFINICIÓN DE CUALIDADES
+   ============================================================ */
+const TRAITS = {
+  decision_incertidumbre: "Decisión en incertidumbre",
+  filtrado_informacion:   "Filtrado y priorización de información",
+  empatia:                "Empatía genuina",
+  conexiones:             "Generación de conexiones",
+  vision:                 "Visión y estrategia",
+  ejecucion:              "Ejecución",
+  comunicacion:           "Comunicación clara",
+  accountability:         "Accountability",
+  desarrollo_equipos:     "Desarrollo de equipos",
+  integridad:             "Integridad y coherencia",
+  coraje:                 "Coraje para decidir",
+  adaptabilidad:          "Adaptabilidad y aprendizaje",
+  pensamiento_sistemico:  "Pensamiento sistémico",
+  stakeholders:           "Gestión de stakeholders",
+  inteligencia_financiera:"Inteligencia financiera y de riesgos"
+};
+
+/* ============================================================
+   2) PREGUNTAS
+   - correct: índice (0-3) de la opción correcta
+   - traits: array de cualidades que puntúa (1 o 2)
+   ============================================================ */
+const QUESTIONS = [
+  /* --- Decisión en incertidumbre (doble con coraje) --- */
+  {
+    q: "Con datos incompletos y poco tiempo, ¿cuál es la conducta más propia de un líder?",
+    traits: ["decision_incertidumbre","coraje"],
+    opts: [
+      "Esperar a tener toda la información posible antes de decidir.",
+      "Decidir con la mejor información disponible, definir supuestos y revisar la decisión si cambian las condiciones.",
+      "Delegar la decisión en el comité para no asumir el riesgo.",
+      "Elegir la opción que menos conflicto genere internamente."
+    ],
+    correct: 1
+  },
+  {
+    q: "Ante una decisión irreversible y con alto impacto, ¿qué práctica es más adecuada?",
+    traits: ["decision_incertidumbre"],
+    opts: [
+      "Decidir rápido para no perder momentum, sin análisis adicional.",
+      "Buscar consenso total antes de actuar.",
+      "Evaluar escenarios, coste de equivocarse y un plan de contingencia antes de decidir.",
+      "Posponer hasta que el mercado lo aclare."
+    ],
+    correct: 2
+  },
+
+  /* --- Filtrado y priorización de información --- */
+  {
+    q: "Recibes decenas de informes y métricas cada semana. ¿Qué haces?",
+    traits: ["filtrado_informacion","pensamiento_sistemico"],
+    opts: [
+      "Leerlos todos para no perder ningún detalle.",
+      "Priorizar los indicadores ligados a objetivos estratégicos y descartar el ruido.",
+      "Pedir a cada área un resumen y no revisar los datos originales.",
+      "Revisar solo lo que confirma tu hipótesis inicial."
+    ],
+    correct: 1
+  },
+  {
+    q: "¿Cuál es la mejor señal de que estás filtrando bien la información?",
+    traits: ["filtrado_informacion"],
+    opts: [
+      "Tienes más datos que antes.",
+      "Dedicas más tiempo a analizar y menos a decidir.",
+      "Tomas decisiones con pocos indicadores clave y sabes qué los invalidaría.",
+      "Nadie te discute los datos que presentas."
+    ],
+    correct: 2
+  },
+
+  /* --- Empatía genuina (doble con desarrollo de equipos) --- */
+  {
+    q: "Un colaborador rinde por debajo de lo esperado. ¿Cuál es la respuesta más propia de un líder empático?",
+    traits: ["empatia","desarrollo_equipos"],
+    opts: [
+      "Aplicar el protocolo disciplinario de inmediato.",
+      "Escuchar su situación, entender causas y acordar un plan de mejora con seguimiento.",
+      "Ignorarlo para no generar tensión.",
+      "Cambiarlo de área sin conversar el problema."
+    ],
+    correct: 1
+  },
+  {
+    q: "¿Qué distingue la empatía genuina de la simple simpatía en el liderazgo?",
+    traits: ["empatia"],
+    opts: [
+      "Sentir lo mismo que la otra persona.",
+      "Comprender la perspectiva del otro y actuar con esa información sin perder el criterio.",
+      "Evitar dar feedback negativo para no herir.",
+      "Estar siempre disponible emocionalmente."
+    ],
+    correct: 1
+  },
+
+  /* --- Generación de conexiones (doble con comunicación y stakeholders) --- */
+  {
+    q: "¿Cuál es la forma más eficaz de construir una red de relaciones valiosa para la empresa?",
+    traits: ["conexiones","stakeholders"],
+    opts: [
+      "Acumular contactos en redes sociales y eventos.",
+      "Conectar a personas y áreas aportando valor real antes de pedir algo.",
+      "Relacionarte solo con quienes tienen poder formal.",
+      "Delegar la relación con stakeholders en marketing."
+    ],
+    correct: 1
+  },
+  {
+    q: "En una reunión con socios e inversores, ¿qué conducta genera más confianza?",
+    traits: ["conexiones","comunicacion"],
+    opts: [
+      "Presentar solo los buenos resultados.",
+      "Hablar con claridad, reconocer riesgos y vincular los datos con el plan.",
+      "Usar tecnicismos para demostrar dominio.",
+      "Prometer resultados ambiciosos para generar entusiasmo."
+    ],
+    correct: 1
+  },
+
+  /* --- Visión y estrategia --- */
+  {
+    q: "¿Qué define mejor una visión estratégica sólida?",
+    traits: ["vision"],
+    opts: [
+      "Una meta de ingresos a 3 años.",
+      "Un propósito claro, un mercado objetivo y una ventaja competitiva defendible.",
+      "Una lista de proyectos para el próximo trimestre.",
+      "La opinión del fundador sobre el futuro."
+    ],
+    correct: 1
+  },
+  {
+    q: "¿Cómo se comprueba que una estrategia es real y no solo un documento?",
+    traits: ["vision","ejecucion"],
+    opts: [
+      "Porque está aprobada por el consejo.",
+      "Porque define prioridades, recursos, responsables y métricas de seguimiento.",
+      "Porque es extensa y detallada.",
+      "Porque todos la conocen de memoria."
+    ],
+    correct: 1
+  },
+
+  /* --- Ejecución (doble con accountability) --- */
+  {
+    q: "Un proyecto clave se retrasa. ¿Cuál es la mejor actuación del líder?",
+    traits: ["ejecucion","accountability"],
+    opts: [
+      "Buscar al responsable y sancionarlo.",
+      "Asumir la responsabilidad, analizar la causa raíz y reajustar plan, recursos y plazos.",
+      "Añadir más reuniones de seguimiento.",
+      "Reducir el alcance sin comunicarlo."
+    ],
+    correct: 1
+  },
+  {
+    q: "¿Qué indicador muestra mejor una cultura de ejecución?",
+    traits: ["ejecucion"],
+    opts: [
+      "Número de reuniones semanales.",
+      "Porcentaje de compromisos cumplidos en fecha y con calidad.",
+      "Cantidad de iniciativas abiertas.",
+      "Horas extra del equipo."
+    ],
+    correct: 1
+  },
+
+  /* --- Comunicación clara --- */
+  {
+    q: "Al comunicar una mala noticia a la organización, ¿qué es más efectivo?",
+    traits: ["comunicacion","integridad"],
+    opts: [
+      "Minimizar el problema para no alarmar.",
+      "Explicar qué pasa, por qué, qué se va a hacer y qué se espera de cada uno.",
+      "Enviar un correo escueto y evitar preguntas.",
+      "Esperar a tener la solución completa para comunicar."
+    ],
+    correct: 1
+  },
+  {
+    q: "¿Qué hace que un mensaje sea realmente claro?",
+    traits: ["comunicacion"],
+    opts: [
+      "Usar lenguaje técnico para mostrar expertise.",
+      "Incluir toda la información disponible.",
+      "Tener una idea central, contexto suficiente y una acción concreta.",
+      "Ser breve aunque falte contexto."
+    ],
+    correct: 2
+  },
+
+  /* --- Accountability --- */
+  {
+    q: "Cuando un objetivo no se cumple, ¿qué hace un líder con accountability?",
+    traits: ["accountability"],
+    opts: [
+      "Explicar los factores externos que lo impidieron.",
+      "Asumir su parte, rendir cuentas y definir qué cambiará en el siguiente ciclo.",
+      "Cambiar el objetivo para que parezca cumplido.",
+      "Culpar al equipo."
+    ],
+    correct: 1
+  },
+
+  /* --- Desarrollo de equipos --- */
+  {
+    q: "¿Cuál es la mejor señal de que estás desarrollando a tu equipo?",
+    traits: ["desarrollo_equipos"],
+    opts: [
+      "El equipo depende de ti para decidir.",
+      "Hay personas que asumen más responsabilidad y deciden sin ti.",
+      "Todos trabajan muchas horas.",
+      "Nadie comete errores."
+    ],
+    correct: 1
+  },
+
+  /* --- Integridad y coherencia --- */
+  {
+    q: "¿Qué demuestra integridad en un líder?",
+    traits: ["integridad"],
+    opts: [
+      "Decir siempre lo que los demás quieren oír.",
+      "Que lo que dice, lo que hace y lo que tolera sean coherentes.",
+      "No cambiar nunca de opinión.",
+      "Mantener los valores en privado."
+    ],
+    correct: 1
+  },
+
+  /* --- Coraje para decidir --- */
+  {
+    q: "Debes tomar una decisión impopular pero necesaria. ¿Qué hace un líder con coraje?",
+    traits: ["coraje"],
+    opts: [
+      "Esperar a que la mayoría la apoye.",
+      "Explicar el porqué, asumir el coste y sostener la decisión con transparencia.",
+      "Aplicarla sin comunicar para evitar conflicto.",
+      "Dejar que la decida otro."
+    ],
+    correct: 1
+  },
+
+  /* --- Adaptabilidad y aprendizaje --- */
+  {
+    q: "Una práctica que funcionó durante años deja de funcionar. ¿Qué haces?",
+    traits: ["adaptabilidad"],
+    opts: [
+      "Mantenerla: ya funcionó antes.",
+      "Cuestionar supuestos, experimentar y ajustar con evidencia.",
+      "Cambiar todo de golpe sin medir.",
+      "Esperar a que la competencia marque el camino."
+    ],
+    correct: 1
+  },
+  {
+    q: "¿Qué actitud refleja mejor la adaptabilidad de un líder?",
+    traits: ["adaptabilidad"],
+    opts: [
+      "Defender sus ideas en toda circunstancia.",
+      "Pedir feedback, reconocer errores y modificar el rumbo cuando los datos lo indican.",
+      "Cambiar de estrategia cada mes.",
+      "Delegar el aprendizaje en el equipo."
+    ],
+    correct: 1
+  },
+
+  /* --- Pensamiento sistémico --- */
+  {
+    q: "Bajan las ventas en una región. ¿Cuál es el enfoque más sistémico?",
+    traits: ["pensamiento_sistemico"],
+    opts: [
+      "Cambiar al director comercial.",
+      "Analizar la interacción entre producto, precio, canal, servicio y competencia antes de actuar.",
+      "Aumentar el presupuesto de marketing.",
+      "Bajar precios de inmediato."
+    ],
+    correct: 1
+  },
+
+  /* --- Gestión de stakeholders --- */
+  {
+    q: "¿Cuál es la mejor forma de gestionar stakeholders con intereses en conflicto?",
+    traits: ["stakeholders"],
+    opts: [
+      "Satisfacer al que más poder tiene.",
+      "Mapear intereses y poder, priorizar y gestionar expectativas con transparencia.",
+      "Evitar reunirse con los críticos.",
+      "Prometer a cada uno lo que quiere oír."
+    ],
+    correct: 1
+  },
+
+  /* --- Inteligencia financiera y de riesgos --- */
+  {
+    q: "¿Qué indica una buena inteligencia financiera en un líder no financiero?",
+    traits: ["inteligencia_financiera"],
+    opts: [
+      "Saber hacer asientos contables.",
+      "Entender márgenes, caja, unit economics y el impacto de sus decisiones en la cuenta de resultados.",
+      "Conocer el precio de la acción cada día.",
+      "Delegar toda la información financiera en el CFO."
+    ],
+    correct: 1
+  },
+  {
+    q: "Ante un riesgo relevante para el negocio, ¿qué hace un líder con buena gestión de riesgos?",
+    traits: ["inteligencia_financiera","decision_incertidumbre"],
+    opts: [
+      "Ignorarlo hasta que ocurra.",
+      "Identificarlo, estimar probabilidad e impacto y definir mitigación y plan de contingencia.",
+      "Contratar un seguro y olvidarse.",
+      "Comunicarlo solo si se materializa."
+    ],
+    correct: 1
+  }
+];
+
+/* ============================================================
+   3) RENDER DEL CUESTIONARIO
+   ============================================================ */
+const form = document.getElementById('quiz');
+const progressEl = document.getElementById('progress');
+
+function renderQuiz(){
+  form.innerHTML = '';
+  QUESTIONS.forEach((item, qi) => {
+    const card = document.createElement('div');
+    card.className = 'qcard';
+
+    const tags = item.traits.map(t => TRAITS[t]).join(' · ');
+    const head = document.createElement('div');
+    head.className = 'qhead';
+    head.innerHTML = `
+      <div class="qnum">${qi+1}</div>
+      <div>
+        <div class="qtext">${item.q}</div>
+        <div class="qtag">Evalúa: ${tags}</div>
+      </div>`;
+    card.appendChild(head);
+
+    const opts = document.createElement('div');
+    opts.className = 'opts';
+
+    item.opts.forEach((text, oi) => {
+      const label = document.createElement('label');
+      label.className = 'opt';
+      label.innerHTML = `
+        <input type="radio" name="q${qi}" value="${oi}" />
+        <span>${text}</span>`;
+      label.addEventListener('click', () => {
+        card.querySelectorAll('.opt').forEach(l => l.classList.remove('selected'));
+        label.classList.add('selected');
+        updateProgress();
+      });
+      opts.appendChild(label);
+    });
+
+    card.appendChild(opts);
+    form.appendChild(card);
+  });
+  updateProgress();
+}
+
+function updateProgress(){
+  let answered = 0;
+  QUESTIONS.forEach((_, i) => {
+    if (form.querySelector(`input[name="q${i}"]:checked`)) answered++;
+  });
+  progressEl.textContent = `${answered} de ${QUESTIONS.length} respondidas`;
+}
+
+/* ============================================================
+   4) CÁLCULO DE RESULTADOS
+   ============================================================ */
+function calc(){
+  const answers = [];
+  let missing = false;
+
+  QUESTIONS.forEach((_, i) => {
+    const sel = form.querySelector(`input[name="q${i}"]:checked`);
+    if (!sel) { missing = true; answers.push(null); }
+    else answers.push(Number(sel.value));
+  });
+
+  if (missing){
+    alert('Por favor, responde todas las preguntas antes de calcular.');
+    return;
+  }
+
+  // Acumuladores por cualidad
+  const got = {}, max = {};
+  Object.keys(TRAITS).forEach(t => { got[t]=0; max[t]=0; });
+
+  QUESTIONS.forEach((item, i) => {
+    const isCorrect = answers[i] === item.correct;
+    item.traits.forEach(t => {
+      max[t] += 1;
+      if (isCorrect) got[t] += 1;
+    });
+  });
+
+  // Nivel 1–5 y % por cualidad
+  const results = {};
+  Object.keys(TRAITS).forEach(t => {
+    const ratio = max[t] ? got[t] / max[t] : 0;
+    const pct = Math.round(ratio * 100);
+    // Escala 1..5 proporcional (mínimo 1 si hay preguntas)
+    const level = max[t] ? Math.max(1, Math.round(ratio * 4 + 1)) : 1;
+    results[t] = { pct, level, got: got[t], max: max[t] };
+  });
+
+  // Global
+  const totalGot = Object.values(got).reduce((a,b)=>a+b,0);
+  const totalMax = Object.values(max).reduce((a,b)=>a+b,0);
+  const globalRatio = totalMax ? totalGot / totalMax : 0;
+  const globalPct = Math.round(globalRatio * 100);
+  const globalLevel = Math.max(1, Math.round(globalRatio * 4 + 1));
+
+  showResults(results, globalLevel, globalPct);
+}
+
+function levelClass(l){
+  return l===1?'c1':l===2?'c2':l===3?'c3':l===4?'c4':'c5';
+}
+function pillClass(l){
+  return l===1?'p1':l===2?'p2':l===3?'p3':l===4?'p4':'p5';
+}
+function levelLabel(l){
+  return l===1?'Muy bajo':l===2?'Bajo':l===3?'Medio':l===4?'Alto':'Muy alto';
+}
+
+function showResults(results, globalLevel, globalPct){
+  document.getElementById('results').style.display = 'block';
+
+  document.getElementById('globalScore').textContent = globalLevel + ' / 5';
+  document.getElementById('globalPct').textContent = globalPct + '%';
+
+  const bar = document.getElementById('globalBar');
+  bar.style.background = globalPct>=75
+    ? 'linear-gradient(90deg,#22c55e,#16a34a)'
+    : globalPct>=50
+      ? 'linear-gradient(90deg,#f59e0b,#d97706)'
+      : 'linear-gradient(90deg,#ef4444,#dc2626)';
+  bar.style.width = '0%';
+  requestAnimationFrame(() => { bar.style.width = globalPct + '%'; });
+
+  const v = document.getElementById('globalVerdict');
+  if (globalPct >= 75){ v.className = 'verdict v-high'; v.textContent = 'Nivel alto de liderazgo'; }
+  else if (globalPct >= 50){ v.className = 'verdict v-mid'; v.textContent = 'Nivel medio: hay áreas claras de mejora'; }
+  else { v.className = 'verdict v-low'; v.textContent = 'Nivel bajo: conviene desarrollar competencias clave'; }
+
+  // Desglose por cualidad
+  const grid = document.getElementById('breakdown');
+  grid.innerHTML = '';
+
+  const ordered = Object.keys(TRAITS)
+    .map(t => ({ t, ...results[t] }))
+    .sort((a,b) => a.pct - b.pct); // de más débil a más fuerte
+
+  ordered.forEach(r => {
+    const card = document.createElement('div');
+    card.className = 'rcard';
+    card.innerHTML = `
+      <h3>${TRAITS[r.t]}</h3>
+      <div class="score">
+        Nivel ${r.level} · ${r.pct}% · ${r.got}/${r.max} correctas
+      </div>
+      <div class="bar"><i class="${levelClass(r.level)}" style="width:${r.pct}%"></i></div>
+      <span class="pill ${pillClass(r.level)}">${levelLabel(r.level)}</span>
+    `;
+    grid.appendChild(card);
+  });
+
+  document.getElementById('results').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+/* ============================================================
+   5) EVENTOS
+   ============================================================ */
+document.getElementById('btnCalc').addEventListener('click', calc);
+document.getElementById('btnReset').addEventListener('click', () => {
+  form.reset();
+  document.querySelectorAll('.opt').forEach(l => l.classList.remove('selected'));
+  document.getElementById('results').style.display = 'none';
+  window.scrollTo({ top:0, behavior:'smooth' });
+  updateProgress();
+});
+
+form.addEventListener('change', updateProgress);
+
+renderQuiz();
+</script>
+</body>
+</html>
