@@ -70,6 +70,33 @@
   footer{color:#94a3b8; text-align:center; font-size:12.5px; margin:30px 0 6px}
   footer a{color:#cbd5e1}
   @media(max-width:560px){ body{padding:14px} .hero{padding:26px 22px} h1{font-size:26px} }
+  /* Servicios profesionales */
+  .services{
+    background:var(--card); border-radius:16px; padding:26px 28px;
+    box-shadow:0 10px 30px rgba(2,6,23,.22); margin-top:26px;
+  }
+  .services h2{color:var(--ink); margin-top:0}
+  .services > p{color:#334155; font-size:14.5px; line-height:1.7; margin:0 0 18px}
+  .services-grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px;
+  }
+  .service{
+    display:flex; flex-direction:column; text-decoration:none; color:inherit;
+    background:var(--soft); border:1px solid var(--line); border-radius:14px;
+    padding:18px 20px; transition:.18s;
+  }
+  .service:hover{
+    border-color:#bfdbfe; background:#f8fbff;
+    transform:translateY(-2px); box-shadow:0 10px 24px rgba(2,6,23,.12);
+  }
+  .service .domain{
+    font-size:12.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+    color:var(--brand2); margin-bottom:6px;
+  }
+  .service h3{margin:0 0 6px; font-size:15.5px}
+  .service p{margin:0 0 12px; color:var(--muted); font-size:13.5px; line-height:1.55; flex:1}
+  .service .go{font-size:13px; font-weight:700; color:var(--brand)}
+  .service:hover .go{color:var(--brand2)}
 </style>
 </head>
 <body>
@@ -153,7 +180,58 @@
       <span class="pill">Publicado con GitHub Pages</span>
     </div>
   </section>
+  <section class="services">
+    <h2>Servicios profesionales</h2>
+    <p>
+      Además de estas herramientas, ofrezco servicios de consultoría y soluciones
+      especializadas a través de mis proyectos profesionales. Cada uno está enfocado
+      en un área concreta: gestión para pymes, seguros, finanzas y previsión.
+    </p>
 
+    <div class="services-grid">
+
+      <a class="service" href="https://nexopyme.cl" target="_blank" rel="noopener">
+        <span class="domain">nexopyme.cl</span>
+        <h3>Consultoría y gestión para pymes</h3>
+        <p>
+          Acompañamiento en estrategia, procesos y herramientas digitales para
+          pequeñas y medianas empresas que quieren crecer con orden.
+        </p>
+        <span class="go">Visitar sitio →</span>
+      </a>
+
+      <a class="service" href="https://mas-seguros.cl" target="_blank" rel="noopener">
+        <span class="domain">mas-seguros.cl</span>
+        <h3>Asesoría en seguros</h3>
+        <p>
+          Soluciones de protección y asesoría personalizada para personas y
+          empresas que necesitan cubrir sus riesgos con criterio.
+        </p>
+        <span class="go">Visitar sitio →</span>
+      </a>
+
+      <a class="service" href="https://finseg.cl" target="_blank" rel="noopener">
+        <span class="domain">finseg.cl</span>
+        <h3>Finanzas y seguros</h3>
+        <p>
+          Servicios financieros y de seguros combinados para una gestión
+          integral del patrimonio y del riesgo.
+        </p>
+        <span class="go">Visitar sitio →</span>
+      </a>
+
+      <a class="service" href="https://suplan.cl" target="_blank" rel="noopener">
+        <span class="domain">suplan.cl</span>
+        <h3>Planificación y previsión</h3>
+        <p>
+          Herramientas y asesoría para planificar el futuro financiero y
+          tomar decisiones con visión de largo plazo.
+        </p>
+        <span class="go">Visitar sitio →</span>
+      </a>
+
+    </div>
+  </section>
   <footer>
     Hecho con ❤️ para emprendedores · <a href="https://github.com/pablosolis-consultor/pymetool">Ver código en GitHub</a>
   </footer>
