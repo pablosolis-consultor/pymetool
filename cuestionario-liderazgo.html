@@ -36,6 +36,11 @@
     font-size:12.5px; background:var(--soft); border:1px solid var(--line);
     color:#334155; padding:5px 10px; border-radius:999px;
   }
+  .method-note{
+    margin-top:14px; padding:12px 14px; border-left:4px solid var(--brand);
+    background:var(--soft); border-radius:8px; color:#334155;
+    font-size:13px; line-height:1.5;
+  }
   .qcard{
     background:var(--card); border-radius:16px; padding:20px 22px;
     box-shadow:0 10px 30px rgba(2,6,23,.18); margin-bottom:14px;
@@ -132,10 +137,11 @@
     </p>
     <div class="badges">
       <span class="badge">15 cualidades</span>
-      <span class="badge">1–2 preguntas por cualidad</span>
+      <span class="badge">2–3 preguntas por cualidad</span>
       <span class="badge">Preguntas de doble puntuación</span>
       <span class="badge">Escala 1–5 + %</span>
     </div>
+    <p class="method-note"><strong>Importante:</strong> este cuestionario es una herramienta exploratoria de autoevaluación, no una prueba psicométrica validada. Cada cualidad se observa mediante solo 2 o 3 preguntas, por lo que los resultados son orientativos y conviene interpretarlos como punto de partida para conversar y definir acciones de desarrollo, no para comparar personas ni tomar decisiones laborales por sí solos.</p>
   </header>
 
   <form id="quiz"></form>
@@ -161,7 +167,7 @@
     </p>
   </section>
 
-  <footer>Cuestionario orientativo de autoevaluación · No sustituye una evaluación profesional.</footer>
+  <footer>Cuestionario exploratorio de autoevaluación, no validado psicométricamente · No sustituye una evaluación profesional.</footer>
 </div>
 
 <script>
