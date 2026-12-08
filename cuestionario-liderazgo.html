@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Evalúa competencias de liderazgo empresarial con un cuestionario interactivo y recibe resultados por cualidad." />
+<meta name="theme-color" content="#0f172a" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Cuestionario de Liderazgo Empresarial" />
+<meta property="og:description" content="Evalúa competencias de liderazgo empresarial con un cuestionario interactivo y recibe resultados por cualidad." />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Cuestionario de Liderazgo Empresarial" />
+<meta name="twitter:description" content="Evalúa competencias de liderazgo empresarial con un cuestionario interactivo y recibe resultados por cualidad." />
 <title>Cuestionario de Liderazgo Empresarial</title>
 <style>
   :root{
@@ -485,6 +493,15 @@ const QUESTIONS = [
 const form = document.getElementById('quiz');
 const progressEl = document.getElementById('progress');
 
+function shuffleOptions(options){
+  const shuffled = options.map((text, originalIndex) => ({ text, originalIndex }));
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
 function renderQuiz(){
   form.innerHTML = '';
   QUESTIONS.forEach((item, qi) => {
@@ -505,11 +522,11 @@ function renderQuiz(){
     const opts = document.createElement('div');
     opts.className = 'opts';
 
-    item.opts.forEach((text, oi) => {
+    shuffleOptions(item.opts).forEach(({ text, originalIndex }) => {
       const label = document.createElement('label');
       label.className = 'opt';
       label.innerHTML = `
-        <input type="radio" name="q${qi}" value="${oi}" />
+        <input type="radio" name="q${qi}" value="${originalIndex}" />
         <span>${text}</span>`;
       label.addEventListener('click', () => {
         card.querySelectorAll('.opt').forEach(l => l.classList.remove('selected'));
