@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pablosolis-consultor.github.io/pymetool/sitemap.xml
