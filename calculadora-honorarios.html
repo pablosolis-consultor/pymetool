@@ -93,7 +93,7 @@ $("formulario").addEventListener("submit",e=>{
  $("monto").setCustomValidity("");
  let bruto,retencion,liquido;
  if(m==="bruto"){bruto=valor;retencion=Math.round(bruto*rate);liquido=bruto-retencion}
- else {bruto=Math.ceil(valor/(1-rate));retencion=Math.round(bruto*rate);while(bruto-retencion<valor){bruto++;retencion=Math.round(bruto*rate)}liquido=bruto-retencion}
+ else {bruto=Math.round(valor/(1-rate));retencion=Math.round(bruto*rate);while(bruto-retencion<valor){bruto++;retencion=Math.round(bruto*rate)}while(bruto>1&&((bruto-1)-Math.round((bruto-1)*rate))>=valor){bruto--;retencion=Math.round(bruto*rate)}liquido=bruto-retencion}
  const rows=[["Año comercial",String(year)],["Tasa aplicable",(rate*100).toLocaleString("es-CL")+" %"],["Valor bruto de la boleta",formato(bruto)],["Retención / PPM estimado",formato(retencion)]];
  if(who==="receptor"){rows.push(["Monto líquido que paga el receptor",formato(liquido)]);$("totalLabel").textContent=m==="liquido"?"Líquido objetivo alcanzado":"Recibirás";$("totalValor").textContent=formato(liquido);$("notaResultado").textContent="El receptor retiene "+formato(retencion)+" y entrega el saldo líquido. El redondeo se realiza a pesos chilenos."}
  else {rows.push(["Dinero que recibes al emitir",formato(bruto)],["Monto sugerido para reservar por PPM",formato(retencion)],["Disponible estimado después de reservar",formato(liquido)]);$("totalLabel").textContent="Disponible tras reservar PPM";$("totalValor").textContent=formato(liquido);$("notaResultado").textContent="En esta modalidad recibes inicialmente el bruto. Debes reservar el PPM estimado y declararlo/pagarlo según corresponda. No es una retención descontada por el receptor."}
