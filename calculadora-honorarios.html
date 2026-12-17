@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="Calculadora gratuita de boletas de honorarios en Chile. Calcula la retención, el monto líquido o cuánto cobrar para recibir lo que necesitas.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://pablosolis-consultor.github.io/pymetool/calculadora-honorarios.html">
+<title>Calculadora de Boletas de Honorarios | PymeTool</title>
+<style>
+:root{--bg:#0f172a;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--brand:#2563eb;--brand2:#1d4ed8;--soft:#f8fafc;--green:#166534}
+*{box-sizing:border-box}body{margin:0;padding:22px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(135deg,#0f172a,#1e293b);color:var(--ink)}
+.skip{position:absolute;top:-60px;left:12px;background:white;padding:12px;z-index:5}.skip:focus{top:12px}
+.wrap{max-width:900px;margin:auto}.top{margin:0 0 18px}.top a{color:#bfdbfe;text-decoration:none;font-weight:650}.panel{background:white;border-radius:20px;padding:clamp(22px,4vw,38px);box-shadow:0 18px 50px #02061755}
+.kicker{display:inline-block;color:var(--brand2);background:#eff6ff;border:1px solid #dbeafe;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15;letter-spacing:-.03em;margin:14px 0 10px}.lead{color:var(--muted);line-height:1.6;margin:0 0 26px}
+fieldset{border:0;padding:0;margin:0 0 22px}legend,.label{display:block;font-weight:750;margin-bottom:10px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mode{border:1.5px solid var(--line);border-radius:13px;padding:15px;cursor:pointer;display:block}.mode:has(input:checked){border-color:var(--brand);background:#eff6ff}.mode input{margin-right:7px;accent-color:var(--brand)}.mode strong{display:block;margin:5px 0 3px}.mode small{color:var(--muted);line-height:1.4}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{margin-bottom:18px}.field label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}input[type=number],select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:13px;font:inherit;color:var(--ink);background:white}input:focus,select:focus,button:focus,a:focus{outline:3px solid #93c5fd;outline-offset:2px}
+.help{font-size:12px;color:var(--muted);margin:6px 0 0}.choice{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:15px;margin:2px 0 20px}.choice label{font-weight:650;display:flex;gap:10px;align-items:flex-start;margin:8px 0;line-height:1.45}.choice input{margin-top:4px;accent-color:var(--brand)}
+button{border:0;border-radius:11px;padding:13px 19px;background:var(--brand);color:white;font:inherit;font-weight:750;cursor:pointer}button:hover{background:var(--brand2)}.secondary{background:#e2e8f0;color:#0f172a}.secondary:hover{background:#cbd5e1}
+.result{margin-top:24px;background:#f8fafc;border:1px solid var(--line);border-radius:16px;padding:20px;display:none}.result.show{display:block}.result h2{margin:0 0 14px;font-size:20px}.rows{display:grid;gap:10px}.row{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding:0 0 9px}.row span:first-child{color:#475569}.row strong{text-align:right;font-variant-numeric:tabular-nums}.total{margin-top:5px;padding:14px;border-radius:12px;background:#eff6ff;color:#1e3a8a;display:flex;justify-content:space-between;gap:12px;font-weight:800;font-size:18px}.note{color:var(--muted);font-size:12.5px;line-height:1.55;margin:14px 0 0}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.info{margin-top:20px;border-top:1px solid var(--line);padding-top:17px;color:#475569;font-size:13px;line-height:1.65}.info a{color:var(--brand2)}footer{color:#94a3b8;text-align:center;font-size:12px;margin:20px 0 5px}
+@media(max-width:620px){body{padding:13px}.modes,.fields{grid-template-columns:1fr}.row{font-size:14px}.total{font-size:16px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#calculadora">Saltar a la calculadora</a>
+<div class="wrap">
+<nav class="top"><a href="index.html">← Volver a PymeTool</a></nav>
+<main class="panel" id="calculadora">
+<span class="kicker">Herramienta gratuita · Chile</span>
+<h1>Calculadora de boletas de honorarios</h1>
+<p class="lead">Calcula cuánto recibirás después de la retención o cuánto debes indicar en tu boleta para alcanzar el monto líquido que necesitas. La tasa se ajusta según el año de emisión.</p>
+
+<form id="formulario">
+<fieldset><legend>¿Qué necesitas calcular?</legend>
+<div class="modes">
+<label class="mode"><input type="radio" name="modo" value="bruto" checked><strong>Conozco el bruto</strong><small>Quiero saber cuánto recibiré después de la retención.</small></label>
+<label class="mode"><input type="radio" name="modo" value="liquido"><strong>Necesito un líquido</strong><small>Quiero saber cuánto cobrar para recibir un monto determinado.</small></label>
+</div></fieldset>
+
+<div class="fields">
+<div class="field"><label for="monto" id="montoLabel">Monto bruto de la boleta ($)</label><input id="monto" type="number" min="1" step="1" inputmode="numeric" placeholder="Ej. 1000000" required><p class="help" id="montoHelp">Ingresa el valor bruto antes de la retención.</p></div>
+<div class="field"><label for="anio">Año de emisión</label><select id="anio"></select><p class="help">La tasa aplicable depende del año comercial de emisión.</p></div>
+</div>
+
+<fieldset class="choice"><legend>¿Quién se encarga de la retención o PPM?</legend>
+<label><input type="radio" name="responsable" value="receptor" checked> El receptor de la boleta retiene el porcentaje y lo declara al SII. Recibiré el monto líquido.</label>
+<label><input type="radio" name="responsable" value="emisor"> Yo, como emisor, recibo el bruto y debo declarar/pagar el PPM. Quiero reservar ese monto.</label>
+</fieldset>
+<button type="submit">Calcular</button>
+<button type="reset" class="secondary">Limpiar</button>
+</form>
+
+<section class="result" id="resultado" aria-live="polite" aria-atomic="true">
+<h2>Resultado estimado</h2>
+<div class="rows" id="detalle"></div>
+<div class="total"><span id="totalLabel">Recibirás</span><strong id="totalValor"></strong></div>
+<p class="note" id="notaResultado"></p>
+<div class="actions"><button type="button" id="copiar">Copiar resultado</button><button type="button" class="secondary" id="nuevo">Nuevo cálculo</button></div>
+</section>
+
+<div class="info">
+<strong>Importante:</strong> el porcentaje retenido o pagado como PPM es un pago provisional, no necesariamente el impuesto definitivo anual. Este cálculo no incorpora cotizaciones previsionales, impuesto anual, eventuales reliquidaciones ni situaciones tributarias particulares. En la modalidad “emisor”, el monto a reservar es una estimación del PPM sobre el bruto; revisa la base y el monto efectivo en el SII.
+<br><br>
+<strong>Tasas utilizadas (año comercial):</strong> 2019: 10%; 2020: 10,75%; 2021: 11,5%; 2022: 12,25%; 2023: 13%; 2024: 13,75%; 2025: 14,5%; 2026: 15,25%; 2027: 16%; 2028: 17%. Para años posteriores se mostrará la tasa máxima de 17% hasta que exista una actualización oficial.
+<br><br>
+Fuente: <a href="https://www.sii.cl/declaraciones_juradas/suplemento/2026/instrucciones_f1879.pdf" target="_blank" rel="noopener">Servicio de Impuestos Internos (SII), instrucciones DJ 1879</a> y <a href="https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf" target="_blank" rel="noopener">Guía Práctica de Renta 2026</a>. Herramienta informativa; verifica siempre la tasa vigente y tus obligaciones en el SII.
+</div>
+</main>
+<footer>PymeTool · Herramientas prácticas para emprendedores</footer>
+</div>
+<script>
+"use strict";
+const tasas={2019:10,2020:10.75,2021:11.5,2022:12.25,2023:13,2024:13.75,2025:14.5,2026:15.25,2027:16,2028:17};
+const $=id=>document.getElementById(id);
+const formato=n=>new Intl.NumberFormat("es-CL",{style:"currency",currency:"CLP",maximumFractionDigits:0}).format(n);
+const anioSelect=$("anio");
+const actual=new Date().getFullYear();
+for(let y=2019;y<=Math.max(actual,2028)+5;y++){const o=document.createElement("option");o.value=y;o.textContent=y;anioSelect.append(o)}
+anioSelect.value=actual;
+const tasaPara=y=>tasas[y]??(y>2028?17:10);
+const modo=()=>document.querySelector('input[name="modo"]:checked').value;
+const responsable=()=>document.querySelector('input[name="responsable"]:checked').value;
+function actualizarModo(){const m=modo();$("montoLabel").textContent=m==="bruto"?"Monto bruto de la boleta ($)":"Monto líquido que necesitas ($)";$("montoHelp").textContent=m==="bruto"?"Ingresa el valor bruto antes de la retención.":"Ingresa cuánto quieres recibir después de reservar la retención o PPM.";$("resultado").classList.remove("show")}
+document.querySelectorAll('input[name="modo"]').forEach(x=>x.addEventListener("change",actualizarModo));
+$("anio").addEventListener("change",()=>$("resultado").classList.remove("show"));
+document.querySelectorAll('input[name="responsable"]').forEach(x=>x.addEventListener("change",()=>$("resultado").classList.remove("show")));
+$("formulario").addEventListener("submit",e=>{
+ e.preventDefault();const valor=Number($("monto").value),year=Number(anioSelect.value),rate=tasaPara(year)/100,who=responsable(),m=modo();
+ if(!Number.isFinite(valor)||valor<=0||!Number.isSafeInteger(valor)){ $("monto").setCustomValidity("Ingresa un monto entero mayor que cero.");$("monto").reportValidity();return}
+ $("monto").setCustomValidity("");
+ let bruto,retencion,liquido;
+ if(m==="bruto"){bruto=valor;retencion=Math.round(bruto*rate);liquido=bruto-retencion}
+ else {bruto=Math.ceil(valor/(1-rate));retencion=Math.round(bruto*rate);while(bruto-retencion<valor){bruto++;retencion=Math.round(bruto*rate)}liquido=bruto-retencion}
+ const rows=[["Año comercial",String(year)],["Tasa aplicable",(rate*100).toLocaleString("es-CL")+" %"],["Valor bruto de la boleta",formato(bruto)],["Retención / PPM estimado",formato(retencion)]];
+ if(who==="receptor"){rows.push(["Monto líquido que paga el receptor",formato(liquido)]);$("totalLabel").textContent=m==="liquido"?"Líquido objetivo alcanzado":"Recibirás";$("totalValor").textContent=formato(liquido);$("notaResultado").textContent="El receptor retiene "+formato(retencion)+" y entrega el saldo líquido. El redondeo se realiza a pesos chilenos."}
+ else {rows.push(["Dinero que recibes al emitir",formato(bruto)],["Monto sugerido para reservar por PPM",formato(retencion)],["Disponible estimado después de reservar",formato(liquido)]);$("totalLabel").textContent="Disponible tras reservar PPM";$("totalValor").textContent=formato(liquido);$("notaResultado").textContent="En esta modalidad recibes inicialmente el bruto. Debes reservar el PPM estimado y declararlo/pagarlo según corresponda. No es una retención descontada por el receptor."}
+ $("detalle").replaceChildren(...rows.map(([k,v])=>{const d=document.createElement("div");d.className="row";const s=document.createElement("span");s.textContent=k;const b=document.createElement("strong");b.textContent=v;d.append(s,b);return d}));
+ $("resultado").classList.add("show");$("resultado").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+$("formulario").addEventListener("reset",()=>{setTimeout(()=>{$("resultado").classList.remove("show");actualizarModo()},0)});
+$("nuevo").addEventListener("click",()=>{$("formulario").reset();$("monto").focus()});
+$("copiar").addEventListener("click",async()=>{const texto="Calculadora de boletas de honorarios – PymeTool\n"+[...$("detalle").children].map(r=>r.children[0].textContent+": "+r.children[1].textContent).join("\n")+"\n"+$("totalLabel").textContent+": "+$("totalValor").textContent+"\n"+$("notaResultado").textContent;try{await navigator.clipboard.writeText(texto);$("copiar").textContent="¡Copiado!";setTimeout(()=>$("copiar").textContent="Copiar resultado",1800)}catch{$("copiar").textContent="No se pudo copiar";setTimeout(()=>$("copiar").textContent="Copiar resultado",1800)}});
+</script>
+</body></html>
