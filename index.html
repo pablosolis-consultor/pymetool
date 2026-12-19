@@ -26,8 +26,6 @@
     color:var(--ink); padding:24px;
   }
   .wrap{max-width:1080px; margin:0 auto}
-
-  /* Hero */
   .hero{
     background:var(--card); border-radius:20px; padding:40px 36px;
     box-shadow:0 18px 50px rgba(2,6,23,.35); margin-bottom:22px;
@@ -39,13 +37,9 @@
   }
   h1{margin:0 0 12px; font-size:34px; letter-spacing:-.03em; line-height:1.15}
   .lead{color:var(--muted); font-size:16px; line-height:1.6; margin:0; max-width:720px}
-
-  /* Secciones */
   h2{color:#fff; font-size:20px; margin:26px 0 14px; letter-spacing:-.02em}
   .sub{color:#94a3b8; font-size:14px; margin:-8px 0 16px}
-
   .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px}
-
   .card{
     background:var(--card); border-radius:16px; padding:22px;
     box-shadow:0 10px 30px rgba(2,6,23,.22); border:1px solid rgba(226,232,240,.9);
@@ -65,8 +59,6 @@
   }
   .btn:hover{background:var(--brand2)}
   .btn.soon{background:#e2e8f0; color:#94a3b8; cursor:not-allowed; pointer-events:none}
-
-  /* Sobre el proyecto */
   .about{
     background:var(--card); border-radius:16px; padding:26px 28px;
     box-shadow:0 10px 30px rgba(2,6,23,.22); margin-top:26px;
@@ -75,37 +67,35 @@
   .about p{color:#334155; font-size:14.5px; line-height:1.7; margin:0 0 12px}
   .pill{display:inline-block; font-size:12.5px; background:var(--soft);
     border:1px solid var(--line); color:#334155; padding:4px 10px; border-radius:999px; margin:0 6px 6px 0}
-
   footer{color:#94a3b8; text-align:center; font-size:12.5px; margin:30px 0 6px}
   footer a{color:#cbd5e1}
   @media(max-width:560px){ body{padding:14px} .hero{padding:26px 22px} h1{font-size:26px} }
-  /* Servicios profesionales */
-  .services{
+  .services,.projects{
     background:var(--card); border-radius:16px; padding:26px 28px;
     box-shadow:0 10px 30px rgba(2,6,23,.22); margin-top:26px;
   }
-  .services h2{color:var(--ink); margin-top:0}
-  .services > p{color:#334155; font-size:14.5px; line-height:1.7; margin:0 0 18px}
-  .services-grid{
+  .services h2,.projects h2{color:var(--ink); margin-top:0}
+  .services > p,.projects > p{color:#334155; font-size:14.5px; line-height:1.7; margin:0 0 18px}
+  .services-grid,.projects-grid{
     display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px;
   }
-  .service{
+  .service,.project{
     display:flex; flex-direction:column; text-decoration:none; color:inherit;
     background:var(--soft); border:1px solid var(--line); border-radius:14px;
     padding:18px 20px; transition:.18s;
   }
-  .service:hover{
+  .service:hover,.project:hover{
     border-color:#bfdbfe; background:#f8fbff;
     transform:translateY(-2px); box-shadow:0 10px 24px rgba(2,6,23,.12);
   }
-  .service .domain{
+  .service .domain,.project .domain{
     font-size:12.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
     color:var(--brand2); margin-bottom:6px;
   }
-  .service h3{margin:0 0 6px; font-size:15.5px}
-  .service p{margin:0 0 12px; color:var(--muted); font-size:13.5px; line-height:1.55; flex:1}
-  .service .go{font-size:13px; font-weight:700; color:var(--brand)}
-  .service:hover .go{color:var(--brand2)}
+  .service h3,.project h3{margin:0 0 6px; font-size:15.5px}
+  .service p,.project p{margin:0 0 12px; color:var(--muted); font-size:13.5px; line-height:1.55; flex:1}
+  .service .go,.project .go{font-size:13px; font-weight:700; color:var(--brand)}
+  .service:hover .go,.project:hover .go{color:var(--brand2)}
 </style>
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://pablosolis-consultor.github.io/pymetool/" />
@@ -116,7 +106,6 @@
 <body>
 <a class="skip-link" href="#contenido">Saltar a las herramientas</a>
 <div class="wrap">
-
   <header class="hero">
     <span class="kicker">Proyecto open source</span>
     <h1>Herramientas prácticas para emprendedores</h1>
@@ -129,9 +118,7 @@
 
   <h2 id="contenido" tabindex="-1">Herramientas disponibles</h2>
   <p class="sub">Haz clic en cualquiera para abrirla. Se ejecutan 100% en el navegador.</p>
-
   <div class="grid">
-
     <article class="card">
       <div class="icon">🧭</div>
       <h3>Autoevaluación de Liderazgo</h3>
@@ -142,7 +129,6 @@
       </p>
       <a class="btn" href="cuestionario-liderazgo.html">Abrir autoevaluación →</a>
     </article>
-
     <article class="card">
       <div class="icon">🧾</div>
       <h3>Calculadora de Boletas de Honorarios</h3>
@@ -152,7 +138,6 @@
       </p>
       <a class="btn" href="calculadora-honorarios.html">Calcular honorarios →</a>
     </article>
-
     <article class="card">
       <div class="icon">💰</div>
       <h3>Calculadora de punto de equilibrio</h3>
@@ -162,7 +147,6 @@
       </p>
       <span class="btn soon" aria-label="Herramienta en preparación">Próximamente</span>
     </article>
-
     <article class="card">
       <div class="icon">📊</div>
       <h3>Diagnóstico de modelo de negocio</h3>
@@ -172,7 +156,6 @@
       </p>
       <span class="btn soon" aria-label="Herramienta en preparación">Próximamente</span>
     </article>
-
     <article class="card">
       <div class="icon">⏱️</div>
       <h3>Priorizador de tareas</h3>
@@ -182,7 +165,6 @@
       </p>
       <span class="btn soon" aria-label="Herramienta en preparación">Próximamente</span>
     </article>
-
   </div>
 
   <section class="about">
@@ -205,6 +187,44 @@
       <span class="pill">Publicado con GitHub Pages</span>
     </div>
   </section>
+
+  <section class="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Nuestros proyectos publicados en GitHub</h2>
+    <p>
+      Conoce los sitios y recursos digitales que hemos desarrollado y publicado.
+      Cada proyecto tiene un propósito distinto y puedes visitarlo directamente.
+    </p>
+    <div class="projects-grid">
+      <a class="project" href="https://pablosolis-consultor.github.io/seguros/" target="_blank" rel="noopener noreferrer">
+        <span class="domain">Más Seguros · GitHub Pages</span>
+        <h3>Portal de herramientas de seguros</h3>
+        <p>
+          Accesos de utilidad para clientes de seguros, incluidos enlaces de pago
+          de aseguradoras y orientación para informar siniestros de vehículos.
+        </p>
+        <span class="go">Visitar proyecto →</span>
+      </a>
+      <a class="project" href="https://pablosolis-consultor.github.io/links-pablosolis/" target="_blank" rel="noopener noreferrer">
+        <span class="domain">Pablo Solís · GitHub Pages</span>
+        <h3>Perfil profesional</h3>
+        <p>
+          Presentación profesional, trayectoria, experiencia y principales áreas
+          de asesoría y gestión empresarial.
+        </p>
+        <span class="go">Visitar proyecto →</span>
+      </a>
+      <a class="project" href="https://pablosolis-consultor.github.io/pymetool/" target="_blank" rel="noopener noreferrer">
+        <span class="domain">PymeTool · GitHub Pages</span>
+        <h3>Herramientas para emprendedores</h3>
+        <p>
+          Calculadoras y recursos prácticos para apoyar decisiones de gestión,
+          administración y desarrollo de pequeños negocios.
+        </p>
+        <span class="go">Estás en este proyecto →</span>
+      </a>
+    </div>
+  </section>
+
   <section class="services">
     <h2>Servicios profesionales</h2>
     <p>
@@ -212,9 +232,7 @@
       especializadas a través de mis proyectos profesionales. Cada uno está enfocado
       en un área concreta: gestión para pymes, seguros, finanzas y previsión.
     </p>
-
     <div class="services-grid">
-
       <a class="service" href="https://nexopyme.cl" target="_blank" rel="noopener">
         <span class="domain">nexopyme.cl</span>
         <h3>Consultoría y gestión para pymes</h3>
@@ -224,7 +242,6 @@
         </p>
         <span class="go">Visitar sitio →</span>
       </a>
-
       <a class="service" href="https://mas-seguros.cl" target="_blank" rel="noopener">
         <span class="domain">mas-seguros.cl</span>
         <h3>Asesoría en seguros</h3>
@@ -234,7 +251,6 @@
         </p>
         <span class="go">Visitar sitio →</span>
       </a>
-
       <a class="service" href="https://finseg.cl" target="_blank" rel="noopener">
         <span class="domain">finseg.cl</span>
         <h3>Finanzas y seguros</h3>
@@ -244,7 +260,6 @@
         </p>
         <span class="go">Visitar sitio →</span>
       </a>
-
       <a class="service" href="https://suplan.cl" target="_blank" rel="noopener">
         <span class="domain">suplan.cl</span>
         <h3>Planificación y previsión</h3>
@@ -254,13 +269,11 @@
         </p>
         <span class="go">Visitar sitio →</span>
       </a>
-
     </div>
   </section>
   <footer>
     Hecho con ❤️ para emprendedores · <a href="https://github.com/pablosolis-consultor/pymetool">Ver código en GitHub</a>
   </footer>
-
 </div>
 </body>
 </html>
