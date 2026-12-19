@@ -70,14 +70,17 @@
   footer{color:#94a3b8; text-align:center; font-size:12.5px; margin:30px 0 6px}
   footer a{color:#cbd5e1}
   @media(max-width:560px){ body{padding:14px} .hero{padding:26px 22px} h1{font-size:26px} }
-  .services,.projects{
-    background:var(--card); border-radius:16px; padding:26px 28px;
+  .ecosystem{
+    background:var(--card); border-radius:16px; padding:28px;
     box-shadow:0 10px 30px rgba(2,6,23,.22); margin-top:26px;
   }
-  .services h2,.projects h2{color:var(--ink); margin-top:0}
-  .services > p,.projects > p{color:#334155; font-size:14.5px; line-height:1.7; margin:0 0 18px}
-  .services-grid,.projects-grid{
-    display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px;
+  .ecosystem > h2{color:var(--ink); margin:0 0 10px; font-size:23px; line-height:1.3}
+  .ecosystem-intro{color:#334155; font-size:14.5px; line-height:1.7; margin:0; max-width:850px}
+  .ecosystem-group{margin-top:26px}
+  .ecosystem-group h3{color:var(--ink); font-size:17px; margin:0 0 6px}
+  .ecosystem-group > p{color:var(--muted); font-size:13.5px; line-height:1.6; margin:0 0 14px}
+  .projects-grid,.services-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;
   }
   .service,.project{
     display:flex; flex-direction:column; text-decoration:none; color:inherit;
@@ -89,13 +92,14 @@
     transform:translateY(-2px); box-shadow:0 10px 24px rgba(2,6,23,.12);
   }
   .service .domain,.project .domain{
-    font-size:12.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
-    color:var(--brand2); margin-bottom:6px;
+    font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+    color:var(--brand2); margin-bottom:7px;
   }
-  .service h3,.project h3{margin:0 0 6px; font-size:15.5px}
-  .service p,.project p{margin:0 0 12px; color:var(--muted); font-size:13.5px; line-height:1.55; flex:1}
+  .service h4,.project h4{margin:0 0 7px; font-size:15px; line-height:1.4}
+  .service p,.project p{margin:0 0 14px; color:var(--muted); font-size:13.5px; line-height:1.55; flex:1}
   .service .go,.project .go{font-size:13px; font-weight:700; color:var(--brand)}
   .service:hover .go,.project:hover .go{color:var(--brand2)}
+  @media(max-width:560px){.ecosystem{padding:22px 18px}.ecosystem > h2{font-size:20px}}
 </style>
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://pablosolis-consultor.github.io/pymetool/" />
@@ -188,87 +192,69 @@
     </div>
   </section>
 
-  <section class="projects" aria-labelledby="projects-title">
-    <h2 id="projects-title">Nuestros proyectos publicados en GitHub</h2>
-    <p>
-      Conoce los sitios y recursos digitales que hemos desarrollado y publicado.
-      Cada proyecto tiene un propósito distinto y puedes visitarlo directamente.
+  <section class="ecosystem" aria-labelledby="ecosystem-title">
+    <span class="kicker">Un ecosistema de soluciones</span>
+    <h2 id="ecosystem-title">Herramientas digitales y asesoría para cada etapa de tu negocio</h2>
+    <p class="ecosystem-intro">
+      Recursos prácticos y servicios especializados que se complementan para apoyar
+      a emprendedores, profesionales y pymes en sus desafíos de gestión, protección
+      y desarrollo. Explora cada iniciativa y encuentra el apoyo que necesitas.
     </p>
-    <div class="projects-grid">
-      <a class="project" href="https://pablosolis-consultor.github.io/seguros/" target="_blank" rel="noopener noreferrer">
-        <span class="domain">Más Seguros · GitHub Pages</span>
-        <h3>Portal de herramientas de seguros</h3>
-        <p>
-          Accesos de utilidad para clientes de seguros, incluidos enlaces de pago
-          de aseguradoras y orientación para informar siniestros de vehículos.
-        </p>
-        <span class="go">Visitar proyecto →</span>
-      </a>
-      <a class="project" href="https://pablosolis-consultor.github.io/links-pablosolis/" target="_blank" rel="noopener noreferrer">
-        <span class="domain">Pablo Solís · GitHub Pages</span>
-        <h3>Perfil profesional</h3>
-        <p>
-          Presentación profesional, trayectoria, experiencia y principales áreas
-          de asesoría y gestión empresarial.
-        </p>
-        <span class="go">Visitar proyecto →</span>
-      </a>
-      <a class="project" href="https://pablosolis-consultor.github.io/pymetool/" target="_blank" rel="noopener noreferrer">
-        <span class="domain">PymeTool · GitHub Pages</span>
-        <h3>Herramientas para emprendedores</h3>
-        <p>
-          Calculadoras y recursos prácticos para apoyar decisiones de gestión,
-          administración y desarrollo de pequeños negocios.
-        </p>
-        <span class="go">Estás en este proyecto →</span>
-      </a>
-    </div>
-  </section>
 
-  <section class="services">
-    <h2>Servicios profesionales</h2>
-    <p>
-      Además de estas herramientas, ofrezco servicios de consultoría y soluciones
-      especializadas a través de mis proyectos profesionales. Cada uno está enfocado
-      en un área concreta: gestión para pymes, seguros, finanzas y previsión.
-    </p>
-    <div class="services-grid">
-      <a class="service" href="https://nexopyme.cl" target="_blank" rel="noopener">
-        <span class="domain">nexopyme.cl</span>
-        <h3>Consultoría y gestión para pymes</h3>
-        <p>
-          Acompañamiento en estrategia, procesos y herramientas digitales para
-          pequeñas y medianas empresas que quieren crecer con orden.
-        </p>
-        <span class="go">Visitar sitio →</span>
-      </a>
-      <a class="service" href="https://mas-seguros.cl" target="_blank" rel="noopener">
-        <span class="domain">mas-seguros.cl</span>
-        <h3>Asesoría en seguros</h3>
-        <p>
-          Soluciones de protección y asesoría personalizada para personas y
-          empresas que necesitan cubrir sus riesgos con criterio.
-        </p>
-        <span class="go">Visitar sitio →</span>
-      </a>
-      <a class="service" href="https://finseg.cl" target="_blank" rel="noopener">
-        <span class="domain">finseg.cl</span>
-        <h3>Finanzas y seguros</h3>
-        <p>
-          Servicios financieros y de seguros combinados para una gestión
-          integral del patrimonio y del riesgo.
-        </p>
-        <span class="go">Visitar sitio →</span>
-      </a>
-      <a class="service" href="https://suplan.cl" target="_blank" rel="noopener">
-        <span class="domain">suplan.cl</span>
-        <h3>Planificación y previsión</h3>
-        <p>
-          Herramientas y asesoría para planificar el futuro financiero y
-          tomar decisiones con visión de largo plazo.
-        </p>
-        <span class="go">Visitar sitio →</span>
-      </a>
+    <div class="ecosystem-group" aria-labelledby="digital-title">
+      <h3 id="digital-title">Proyectos y herramientas digitales</h3>
+      <p>Plataformas y recursos en línea desarrollados para facilitar el acceso a información y herramientas útiles.</p>
+      <div class="projects-grid">
+        <a class="project" href="https://pablosolis-consultor.github.io/seguros/" target="_blank" rel="noopener noreferrer">
+          <span class="domain">Más Seguros · GitHub Pages</span>
+          <h4>Portal de herramientas de seguros</h4>
+          <p>Accesos de utilidad para clientes, enlaces de pago de aseguradoras y orientación para informar siniestros de vehículos.</p>
+          <span class="go">Explorar herramientas →</span>
+        </a>
+        <a class="project" href="https://pablosolis-consultor.github.io/links-pablosolis/" target="_blank" rel="noopener noreferrer">
+          <span class="domain">Pablo Solís · GitHub Pages</span>
+          <h4>Perfil profesional</h4>
+          <p>Presentación de trayectoria, experiencia, credenciales y áreas de asesoría y gestión empresarial.</p>
+          <span class="go">Conocer perfil profesional →</span>
+        </a>
+        <a class="project" href="https://pablosolis-consultor.github.io/pymetool/" target="_blank" rel="noopener noreferrer">
+          <span class="domain">PymeTool · GitHub Pages</span>
+          <h4>Herramientas para emprendedores</h4>
+          <p>Calculadoras y recursos prácticos para apoyar decisiones de gestión, administración y desarrollo de pequeños negocios.</p>
+          <span class="go">Usar recursos PymeTool →</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="ecosystem-group" aria-labelledby="services-title">
+      <h3 id="services-title">Servicios y asesoría especializada</h3>
+      <p>Iniciativas profesionales con focos complementarios para acompañar distintas necesidades de personas y empresas.</p>
+      <div class="services-grid">
+        <a class="service" href="https://nexopyme.cl" target="_blank" rel="noopener noreferrer">
+          <span class="domain">nexopyme.cl</span>
+          <h4>NexoPyme · Gestión para pymes</h4>
+          <p>Contabilidad, remuneraciones, impuestos, formalización y apoyo en procesos de gestión para emprendedores y pequeñas empresas.</p>
+          <span class="go">Conocer NexoPyme →</span>
+        </a>
+        <a class="service" href="https://mas-seguros.cl" target="_blank" rel="noopener noreferrer">
+          <span class="domain">mas-seguros.cl</span>
+          <h4>Más Seguros · Asesoría en seguros</h4>
+          <p>Orientación e intermediación para ayudar a personas y empresas a evaluar alternativas de protección y gestionar sus seguros.</p>
+          <span class="go">Conocer Más Seguros →</span>
+        </a>
+        <a class="service" href="https://finseg.cl" target="_blank" rel="noopener noreferrer">
+          <span class="domain">finseg.cl</span>
+          <h4>Finseg · Financiamiento y gestión</h4>
+          <p>Orientación en soluciones de financiamiento, garantías, factoring y seguros para apoyar la actividad de empresas y contratistas.</p>
+          <span class="go">Conocer Finseg →</span>
+        </a>
+        <a class="service" href="https://suplan.cl" target="_blank" rel="noopener noreferrer">
+          <span class="domain">suplan.cl</span>
+          <h4>SuPlan · Planificación y previsión</h4>
+          <p>Un espacio complementario de planificación y previsión para revisar alternativas y tomar decisiones con perspectiva de largo plazo.</p>
+          <span class="go">Visitar SuPlan →</span>
+        </a>
+      </div>
     </div>
   </section>
   <footer>
